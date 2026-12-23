@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { monogramPath } from "@/lib/logo";
 
 // Served as /apple-touch-icon.png (with extension, like og-image.png) — the icon iOS
 // uses when the site is saved to the home screen.
@@ -14,14 +15,12 @@ export function GET() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0d0d11",
-          color: "#dab061",
-          fontSize: 84,
-          fontWeight: 700,
-          letterSpacing: -2,
+          background: "#dab061",
         }}
       >
-        FT
+        <svg width="180" height="180" viewBox="0 0 64 64">
+          <path d={monogramPath} fill="#0d0d11" />
+        </svg>
       </div>
     ),
     { width: 180, height: 180 }

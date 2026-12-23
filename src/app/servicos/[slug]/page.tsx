@@ -10,14 +10,18 @@ import {
   getServicePageById,
 } from "@/data/servicePages";
 import { projects } from "@/data/projects";
-import { processSteps } from "@/data/process";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { ContactCta } from "@/components/sections/ContactCta";
+import { Problems } from "@/components/sections/Problems";
+import { Process } from "@/components/sections/Process";
 import { Footer } from "@/components/layout/Footer";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { RightNav } from "@/components/layout/RightNav";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { siteUrl, ogImage } from "@/lib/site";
+import { whatsappMessages } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
 
@@ -68,6 +72,7 @@ export default async function ServicePage({
   if (!page || !service) notFound();
 
   const url = `${siteUrl}/servicos/${page.slug}`;
+  const message = whatsappMessages.service(service.title);
   const relatedProjects = projects.filter((p) =>
     page.projectIds.includes(p.id),
   );
@@ -116,13 +121,13 @@ export default async function ServicePage({
 
   return (
     <>
-      <MobileMenu homeHref="/" />
+      <MobileMenu homeHref="/" message={message} />
 
       <div className="mx-auto flex w-full max-w-[1440px]">
-        <Sidebar />
+        <Sidebar message={message} />
 
         <main id="main-content" className="min-w-0 flex-1 pt-20 lg:pt-0">
-          <Container className="max-w-5xl pt-12 sm:pt-16">
+          <Container className="max-w-5xl pt-8 sm:pt-16">
             <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -150,7 +155,7 @@ export default async function ServicePage({
             </nav>
 
             {/* Hero */}
-            <header className="border-b border-border py-14 sm:py-20">
+            <header className="border-b border-border py-8 sm:py-20">
               <p className="font-heading text-xs font-semibold tracking-[0.2em] text-accent uppercase">
                 {page.eyebrow}
               </p>
@@ -163,10 +168,10 @@ export default async function ServicePage({
                 ))}
               </div>
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Button href={profile.whatsapp}>
+                <WhatsAppLink message={message} position="hero" className={buttonClasses()}>
                   Pedir um orçamento
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                </WhatsAppLink>
                 <Button href="/#projetos" variant="secondary">
                   Ver projetos
                 </Button>
@@ -194,7 +199,7 @@ export default async function ServicePage({
                       />
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                    <p className="mt-2 text-base leading-relaxed text-text-secondary">
                       {item.text}
                     </p>
                   </li>
@@ -229,34 +234,8 @@ export default async function ServicePage({
               </ul>
             </section>
 
-            {/* Process */}
-            <section
-              aria-labelledby="processo-heading"
-              className="border-b border-border py-14 sm:py-20"
-            >
-              <h2
-                id="processo-heading"
-                className="font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl"
-              >
-                Como trabalho
-              </h2>
-              <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-5">
-                {processSteps.map((step) => (
-                  <li key={step.id}>
-                    <span
-                      className="block h-1.5 w-8 rounded-full bg-accent"
-                      aria-hidden="true"
-                    />
-                    <h3 className="mt-3 font-heading text-base font-semibold text-text">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                      {step.description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            {page.showProblems && <Problems message={message} />}
+            {page.showProcess && <Process />}
 
             {/* Projects */}
             {relatedProjects.length > 0 && (
@@ -287,7 +266,7 @@ export default async function ServicePage({
                       />
                       <div className="p-5">
                         <p className="text-xs text-text-muted">
-                          {project.category} · {project.year}
+                          {project.category}
                         </p>
                         <h3 className="mt-1 font-heading text-base font-semibold text-text">
                           {project.href ? (
@@ -337,7 +316,7 @@ export default async function ServicePage({
                         +
                       </span>
                     </summary>
-                    <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                    <p className="mt-3 text-base leading-relaxed text-text-secondary">
                       {item.answer}
                     </p>
                   </details>
@@ -345,27 +324,11 @@ export default async function ServicePage({
               </div>
             </section>
 
-            {/* CTA */}
-            <section className="py-14 sm:py-20">
-              <div className="rounded-2xl border border-accent/30 bg-accent-dim p-8 sm:p-12">
-                <h2 className="font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl">
-                  Vamos conversar sobre o seu projeto?
-                </h2>
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-text-secondary">
-                  Me conte o que você precisa. Respondo com os próximos passos e
-                  um orçamento sob medida.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button href={profile.whatsapp}>
-                    Chamar no WhatsApp
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button href={`mailto:${profile.email}`} variant="secondary">
-                    {profile.email}
-                  </Button>
-                </div>
-              </div>
-            </section>
+            <ContactCta
+              title="Vamos conversar sobre o seu projeto?"
+              text="Me conte o que você precisa. Respondo com os próximos passos e um orçamento sob medida."
+              message={message}
+            />
 
             {/* Other services */}
             <section

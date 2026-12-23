@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
+import { monogramPath } from "@/lib/logo";
 
 // A route named *.png (instead of the opengraph-image convention) so the static
 // export emits a file with an extension — static hosts serve extensionless files
@@ -35,6 +36,15 @@ export function GET() {
             display: "flex",
           }}
         />
+        <svg
+          width="150"
+          height="150"
+          viewBox="0 0 64 64"
+          style={{ position: "absolute", top: 80, right: 90 }}
+        >
+          <rect width="64" height="64" rx="14" fill="#dab061" />
+          <path d={monogramPath} fill="#0d0d11" />
+        </svg>
         <div
           style={{
             display: "flex",

@@ -1,27 +1,37 @@
-import { profile } from "@/data/profile";
-import { SocialIcon } from "@/components/ui/SocialIcon";
+import { MessageCircle } from "lucide-react";
+import { Signature } from "@/components/ui/Signature";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { cn } from "@/lib/utils";
 
-export function MobileMenu({ homeHref = "#home" }: { homeHref?: string } = {}) {
+export function MobileMenu({
+  homeHref = "#home",
+  message,
+  onDesktop = false,
+}: {
+  homeHref?: string;
+  message?: string;
+  /** Keeps the bar on large screens too, for pages without the sidebar. */
+  onDesktop?: boolean;
+} = {}) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between border-b border-border bg-bg/90 px-6 py-4 backdrop-blur lg:hidden">
-      <a href={homeHref} className="font-heading text-base font-semibold text-text">
-        {profile.name}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-5 border-b border-border bg-bg/90 px-6 py-3 backdrop-blur",
+        !onDesktop && "lg:hidden"
+      )}
+    >
+      <a href={homeHref} className="flex min-h-11 min-w-0 items-center">
+        <Signature className="h-7 w-auto max-w-full object-contain object-left sm:h-9" />
       </a>
 
-      <nav aria-label="Redes sociais" className="flex items-center gap-2">
-        {profile.socials.map((social) => (
-          <a
-            key={social.label}
-            href={social.href}
-            target={social.href.startsWith("http") ? "_blank" : undefined}
-            rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            aria-label={social.label}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            <SocialIcon icon={social.icon} className="h-4 w-4" />
-          </a>
-        ))}
-      </nav>
+      <WhatsAppLink
+        message={message}
+        position="topo"
+        className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-4 font-heading text-sm font-medium text-bg transition-colors hover:bg-accent/90"
+      >
+        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        WhatsApp
+      </WhatsAppLink>
     </header>
   );
 }

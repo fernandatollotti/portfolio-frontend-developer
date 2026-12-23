@@ -5,6 +5,9 @@ import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Página não encontrada",
+  // Overrides the root layout, which would point search engines at the home page.
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

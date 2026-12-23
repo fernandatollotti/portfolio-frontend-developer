@@ -9,6 +9,7 @@ import {
   Code2,
   Quote,
   Send,
+  Lightbulb,
   type LucideIcon,
 } from "lucide-react";
 import { NavIcon } from "@/types";
@@ -24,4 +25,5 @@ export const navIconMap: Record<NavIcon, LucideIcon> = {
   technologies: Code2,
   testimonials: Quote,
   contact: Send,
+  tips: Lightbulb,
 };

@@ -10,12 +10,12 @@ export const servicePages: ServicePage[] = [
     slug: "criacao-de-sites",
     seoTitle: "Criação de Sites Profissionais",
     seoDescription:
-      "Criação de sites institucionais e landing pages rápidos, responsivos e otimizados para o Google. Desenvolvimento Front-end com React, Next.js ou WordPress.",
+      "Criação de sites institucionais e landing pages rápidos, responsivos e otimizados para o Google. Você fala direto com quem desenvolve.",
     eyebrow: "Serviços",
     headline: "Criação de sites profissionais, do layout à publicação",
     intro: [
       "Um site é, muitas vezes, o primeiro contato de um cliente com a sua empresa. Por isso, ele precisa carregar rápido, funcionar bem no celular, transmitir confiança e ser encontrado no Google.",
-      "Desenvolvo sites institucionais e landing pages do zero, cuidando de todas as etapas: estrutura de conteúdo, interface, desenvolvimento, SEO técnico e publicação. Você escolhe entre um site em código sob medida, com React e Next.js, ou em WordPress, para editar textos e imagens sozinho pelo painel.",
+      "Desenvolvo sites institucionais e landing pages do zero, cuidando de todas as etapas: estrutura de conteúdo, interface, desenvolvimento, SEO técnico e publicação. Depois da entrega, você me pede as mudanças de texto e imagem, e eu faço.",
     ],
     includedTitle: "O que está incluído",
     included: [
@@ -41,7 +41,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Publicação e orientação",
-        text: "Configuração de domínio e hospedagem, além de orientações para você cuidar do site no dia a dia.",
+        text: "Configuração de domínio e hospedagem, além de orientações para acompanhar as visitas.",
       },
     ],
     forWhom: [
@@ -50,11 +50,13 @@ export const servicePages: ServicePage[] = [
       "Quem precisa de uma landing page para divulgar um produto, serviço ou campanha",
     ],
     projectIds: ["atos-hub", "tempervale", "macena-silva"],
+    showProblems: true,
+    showProcess: true,
     faq: [
       {
-        question: "Qual a diferença entre um site em WordPress e um site em código sob medida?",
+        question: "Consigo mudar textos e fotos depois que o site estiver pronto?",
         answer:
-          "O WordPress é ideal quando você quer atualizar textos, imagens e posts sozinho por um painel. O código sob medida, com React e Next.js, oferece mais liberdade de design e o máximo de performance, e é indicado para sites com interações específicas ou que vão crescer como produto. Na conversa inicial eu indico o melhor caminho para o seu caso.",
+          "Sim. Você me manda a mudança e eu atualizo o site. O período de ajustes depois da entrega e o acompanhamento contínuo, se você quiser, ficam combinados no orçamento.",
       },
       {
         question: "Quanto tempo leva para criar um site?",
@@ -97,7 +99,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Código moderno",
-        text: "Reconstrução em Next.js ou WordPress, com uma estrutura mais leve e fácil de manter.",
+        text: "Reconstrução com tecnologia atual, em uma estrutura mais leve e fácil de manter.",
       },
       {
         title: "Migração de conteúdo",
@@ -118,6 +120,7 @@ export const servicePages: ServicePage[] = [
       "Sites difíceis de atualizar ou que dependem de plugins e temas desatualizados",
     ],
     projectIds: ["tempervale", "macena-silva"],
+    showProcess: true,
     faq: [
       {
         question: "Vou perder minhas posições no Google ao trocar de site?",
@@ -129,9 +132,9 @@ export const servicePages: ServicePage[] = [
         answer: "Sim. O novo site é publicado no mesmo domínio, substituindo a versão antiga.",
       },
       {
-        question: "Posso continuar usando WordPress?",
+        question: "Meu site atual é em WordPress. Dá para recriar?",
         answer:
-          "Sim. A recriação pode ser feita em WordPress, com um tema novo e mais leve, ou em código sob medida, se fizer mais sentido para o seu objetivo.",
+          "Sim. Levo o conteúdo para o site novo e cuido dos redirecionamentos. Se você preferir continuar com o site em WordPress, posso cuidar da manutenção dele.",
       },
       {
         question: "O site antigo fica fora do ar durante o processo?",
@@ -206,7 +209,7 @@ export const servicePages: ServicePage[] = [
   {
     serviceId: "qa",
     slug: "qa-e-testes",
-    seoTitle: "QA e Testes de Interface para Sites e Aplicações Web",
+    seoTitle: "QA e Testes de Interface para Sites",
     seoDescription:
       "Testes funcionais, de responsividade, entre navegadores e de acessibilidade para sites e aplicações web, com relatório de bugs e validação das correções.",
     eyebrow: "Serviços",

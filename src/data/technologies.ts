@@ -1,16 +1,12 @@
-import { Technology } from "@/types";
+import { TechnologyGroup } from "@/types";
 
-/** Freely add/remove items — this list renders as a simple grid, no proficiency bars. */
-export const technologies: Technology[] = [
-  { id: "html", name: "HTML" },
-  { id: "css", name: "CSS" },
-  { id: "javascript", name: "JavaScript" },
-  { id: "typescript", name: "TypeScript" },
-  { id: "react", name: "React" },
-  { id: "nextjs", name: "Next.js" },
-  { id: "tailwind", name: "Tailwind CSS" },
-  { id: "git", name: "Git" },
-  { id: "github", name: "GitHub" },
-  { id: "wordpress", name: "WordPress" },
-  { id: "figma", name: "Figma" },
+/** Freely add/remove items — this list renders as simple tags, no proficiency bars. */
+export const technologyGroups: TechnologyGroup[] = [
+  {
+    id: "front-end",
+    title: "Front-end",
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  { id: "back-end", title: "Back-end", items: ["Node.js", "PHP", "Supabase", "PostgreSQL"] },
+  { id: "ferramentas", title: "Ferramentas", items: ["Git", "GitHub", "Figma"] },
 ];

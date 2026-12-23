@@ -10,6 +10,8 @@ export interface Profile {
   tagline: string;
   heroHeadline: string;
   heroDescription: string;
+  /** Short intro shown on the desktop sidebar card, so it doesn't repeat the hero. */
+  sidebarNote: string;
   /** Dedicated <title> copy — kept separate from heroHeadline so each can be tuned for its own audience (search snippet vs. on-page reading). */
   seoTitle: string;
   /** Dedicated meta description copy, ~150-160 characters. */
@@ -18,7 +20,6 @@ export interface Profile {
   keywords: string[];
   bio: string[];
   location: string;
-  whatsapp: string;
   email: string;
   socials: SocialLink[];
   resumeUrl?: string;
@@ -34,12 +35,16 @@ export type NavIcon =
   | "process"
   | "technologies"
   | "testimonials"
-  | "contact";
+  | "contact"
+  | "tips";
 
 export interface NavItem {
   id: string;
   label: string;
+  /** Visible label on the mobile dock; without it the item only shows on desktop. */
   icon: NavIcon;
+  /** Set when the item opens a page instead of a home section. */
+  href?: string;
 }
 
 export interface Metric {
@@ -68,8 +73,10 @@ export interface Project {
   id: string;
   name: string;
   category: string;
+  /** Kept for reference, not shown on the site. */
   year: string;
   description: string;
+  tech?: string[];
   image: string;
   imageAlt: string;
   href?: string;
@@ -93,9 +100,10 @@ export interface ProcessStep {
   description: string;
 }
 
-export interface Technology {
+export interface TechnologyGroup {
   id: string;
-  name: string;
+  title: string;
+  items: string[];
 }
 
 export interface Testimonial {
@@ -120,14 +128,37 @@ export interface ServicePage {
   forWhom: string[];
   /** Ids from projects.ts shown as examples; empty hides the section. */
   projectIds: string[];
+  /** Shows the common objections and the site-building steps; only for site projects. */
+  showProblems?: boolean;
+  showProcess?: boolean;
   faq: { question: string; answer: string }[];
+}
+
+export interface Article {
+  slug: string;
+  category: string;
+  /** Who the article is for, shown before the text. */
+  audience: string;
+  /** Alt text of the cover, public/images/dicas/<slug>.svg (640×400). */
+  coverAlt: string;
+  title: string;
+  /** Up to 40 characters: " | Fernanda Tollotti" is appended. */
+  seoTitle: string;
+  /** Meta description and card summary, up to 155 characters. */
+  description: string;
+  /** ISO dates (YYYY-MM-DD). */
+  publishedAt: string;
+  updatedAt?: string;
+  intro: string[];
+  sections: { heading: string; paragraphs: string[]; list?: string[] }[];
+  /** Slug of the service page suggested at the end. */
+  serviceSlug: string;
 }
 
 export interface Problem {
   id: string;
   title: string;
   description: string;
-  icon: "mobile" | "performance" | "redesign" | "maintenance";
-  /** Service page that solves this problem. */
-  href?: string;
+  /** Page that goes deeper into the answer. */
+  link?: { href: string; label: string };
 }

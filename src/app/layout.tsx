@@ -49,6 +49,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   icons: {
+    icon: { url: "/icon.svg", type: "image/svg+xml" },
     apple: "/apple-touch-icon.png",
   },
   verification: {
@@ -74,15 +75,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     email: profile.email,
     address: { "@type": "PostalAddress", addressCountry: "BR" },
     knowsAbout: [
-      "Desenvolvimento Front-end",
-      "Web Design",
+      "Desenvolvimento Full Stack",
+      "Desenvolvimento de sites",
       "Sites institucionais",
       "Landing pages",
       "SEO",
       "Acessibilidade web",
       "React",
       "Next.js",
-      "WordPress",
+      "TypeScript",
+      "Node.js",
+      "PHP",
+      "Supabase",
     ],
     sameAs: profile.socials
       .filter((social) => social.href.startsWith("http"))

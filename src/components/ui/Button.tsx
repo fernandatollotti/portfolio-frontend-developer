@@ -24,7 +24,7 @@ type ButtonAsButton = CommonProps & {
 type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-heading text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full min-h-11 px-6 py-3 font-heading text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
   primary: "bg-accent text-bg hover:bg-accent/90",
@@ -32,9 +32,14 @@ const variants = {
   ghost: "text-text-secondary hover:text-accent",
 };
 
+/** Button styling for elements that are not a <Button>, such as WhatsAppLink. */
+export function buttonClasses(variant: keyof typeof variants = "primary", className?: string) {
+  return cn(base, variants[variant], className);
+}
+
 export function Button(props: ButtonProps) {
   const { children, variant = "primary", className } = props;
-  const classes = cn(base, variants[variant], className);
+  const classes = buttonClasses(variant, className);
 
   if ("href" in props && props.href) {
     const isExternal = props.href.startsWith("http");

@@ -28,7 +28,10 @@ separado dos componentes — edite esses arquivos para colocar suas informaçõe
 | `src/data/technologies.ts` | Lista de tecnologias (stack) |
 | `src/data/testimonials.ts` | Depoimentos de clientes |
 | `src/data/clients.ts` | Clientes/empresas atendidas |
-| `src/data/nav.ts` | Itens do menu de navegação lateral |
+| `src/data/nav.ts` | Itens do menu de navegação |
+| `src/data/servicePages.ts` | Conteúdo das páginas de serviço (`/servicos/...`) |
+| `src/data/articles.ts` | Artigos da área Dicas (rascunho, fora do ar) |
+| `src/lib/whatsapp.ts` | Número e mensagens do WhatsApp, uma por origem |
 
 Nome, foto (`public/images/avatar.webp`) e projetos (`public/images/projects/*.jpg`) já estão com
 dados reais. **Ainda são placeholder**: e-mail e links de redes sociais (`profile.ts`), depoimentos
@@ -38,8 +41,8 @@ depoimentos ou clientes como reais sem que sejam.
 ## Contato
 
 Não há mais uma seção/formulário de contato dedicado — o convite "Vamos conversar" (no hero e no
-card do perfil) leva direto para o WhatsApp (`profile.whatsapp`, formato `https://wa.me/<código do
-país><número>`). O botão de chat flutuante (`ChatButton`) está oculto em `src/app/page.tsx`.
+card do perfil) leva direto para o WhatsApp. Todos os links usam `WhatsAppLink`, que registra o
+evento `whatsapp_click` no GA4 (só depois do aceite de cookies), com a página e a posição do botão. O botão de chat flutuante (`ChatButton`) está oculto em `src/app/page.tsx`.
 Todos os contatos ficam em `src/data/profile.ts`.
 
 ## SEO
@@ -122,3 +125,12 @@ de ambiente obrigatórias.
 - **www → domínio principal**: **Rules → Redirect Rules** (modelo "Redirect from WWW to root").
 - **Rocket Loader** (Speed → Optimization) deve ficar **desligado** — ele reescreve os scripts da
   página e quebra a hidratação do React/Next.js.
+
+## Área Dicas (rascunho, fora do ar)
+
+As páginas estão em `src/app/_dicas`. O `_` no nome da pasta impede que o Next.js publique a rota.
+Para colocar no ar:
+
+1. Renomeie `src/app/_dicas` para `src/app/dicas`.
+2. Inclua `{ id: "dicas", label: "Dicas", icon: "tips", href: "/dicas" }` em `src/data/nav.ts`.
+3. Inclua o link em `Footer.tsx`, os artigos em `sitemap.ts` e, se quiser, um link em `src/data/problems.ts`.

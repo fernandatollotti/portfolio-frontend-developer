@@ -4,10 +4,11 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { cn } from "@/lib/utils";
 import { useActiveProjectContext } from "@/components/layout/ActiveProjectProvider";
 
-export function Sidebar() {
+export function Sidebar({ message }: { message?: string } = {}) {
   const activeProject = useActiveProjectContext();
   const activeIndex = activeProject ? projects.findIndex((p) => p.id === activeProject.id) : -1;
 
@@ -70,26 +71,25 @@ export function Sidebar() {
             </p>
 
             <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              {profile.heroDescription}
+              {profile.sidebarNote}
             </p>
 
             <div className="my-5 h-px bg-border" />
 
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={profile.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppLink
+                message={message}
+                position="card-perfil"
                 className="group inline-flex items-center gap-2 rounded-full bg-accent py-2.5 pr-2.5 pl-5 font-heading text-sm font-medium text-bg transition-colors hover:bg-accent/90"
               >
-                Vamos conversar
+                Falar no WhatsApp
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bg/15">
                   <ArrowUpRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </span>
-              </a>
+              </WhatsAppLink>
 
               {profile.resumeUrl && (
                 <a
@@ -125,7 +125,7 @@ export function Sidebar() {
 
               <div className="absolute inset-x-6 bottom-6">
                 <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-                  {activeProject.category} · {activeProject.year}
+                  {activeProject.category}
                 </p>
                 <h2 className="mt-2 font-heading text-2xl font-semibold text-text">
                   {activeProject.name}
@@ -137,20 +137,22 @@ export function Sidebar() {
                 <div className="my-5 h-px bg-border" />
 
                 <div className="flex items-center justify-between gap-3">
-                  <a
-                    href={activeProject.href ?? "#"}
-                    target={activeProject.href?.startsWith("http") ? "_blank" : undefined}
-                    rel={activeProject.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-2 rounded-full bg-accent py-2.5 pr-2.5 pl-5 font-heading text-sm font-medium text-bg transition-colors hover:bg-accent/90"
-                  >
-                    Ver projeto
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bg/15">
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </a>
+                  {activeProject.href && (
+                    <a
+                      href={activeProject.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 rounded-full bg-accent py-2.5 pr-2.5 pl-5 font-heading text-sm font-medium text-bg transition-colors hover:bg-accent/90"
+                    >
+                      Ver projeto
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bg/15">
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </a>
+                  )}
                   <p className="shrink-0 text-xs text-text-muted">
                     <span className="text-text-secondary">
                       {String(activeIndex + 1).padStart(2, "0")}

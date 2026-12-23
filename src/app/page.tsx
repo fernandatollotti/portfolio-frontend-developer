@@ -10,9 +10,8 @@ import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
-import { Problems } from "@/components/sections/Problems";
-import { Process } from "@/components/sections/Process";
 import { Technologies } from "@/components/sections/Technologies";
+import { ContactCta } from "@/components/sections/ContactCta";
 
 // Clients and Testimonials are temporarily hidden until there's real content for
 // them — the components and their data files are untouched, just not rendered.
@@ -34,13 +33,15 @@ export default function Home() {
           <main id="main-content" className="min-w-0 flex-1 pt-20 lg:pt-0">
             <Container className="max-w-5xl">
               <Hero />
+              <Projects />
+              <Services />
               <About />
               <Experience />
-              <Projects />
-              <Problems />
-              <Services />
-              <Process />
               <Technologies />
+              <ContactCta
+                title="O que você precisa resolver?"
+                text="Me conte em poucas linhas, sem se preocupar com termos técnicos. Eu respondo com os próximos passos. Também estou aberta a projetos e oportunidades."
+              />
               <Footer />
             </Container>
           </main>

@@ -22,7 +22,7 @@ export function Services() {
     <section
       id="servicos"
       aria-labelledby="servicos-heading"
-      className="scroll-mt-24 border-b border-border py-20 sm:py-28"
+      className="scroll-mt-24 border-b border-border py-14 sm:py-28"
     >
       <Reveal>
         <SectionTitle eyebrow="O que eu faço" title="Serviços" headingId="servicos-heading" />
@@ -38,7 +38,7 @@ export function Services() {
               as="li"
               delay={index * 60}
               className={cn(
-                "bg-bg-secondary p-8",
+                "bg-bg-secondary p-6 sm:p-8",
                 // Odd count: the last card spans both columns so the grid has no gap.
                 services.length % 2 === 1 && index === services.length - 1 && "sm:col-span-2"
               )}
@@ -55,11 +55,11 @@ export function Services() {
                   service.title
                 )}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              <p className="mt-2 text-base leading-relaxed text-text-secondary">
                 {service.description}
               </p>
               {service.idealFor && (
-                <p className="mt-4 text-xs text-text-muted">
+                <p className="mt-4 text-sm text-text-muted">
                   <span className="font-semibold text-accent">Ideal para:</span> {service.idealFor}
                 </p>
               )}

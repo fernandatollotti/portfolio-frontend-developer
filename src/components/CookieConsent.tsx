@@ -36,7 +36,9 @@ export function CookieConsent() {
   // storage event (which only fires in *other* tabs, not the one that wrote it).
   const [chosen, setChosen] = useState<Consent>(null);
   const consent = chosen ?? persisted;
-  const hasPageShell = usePathname() === "/";
+  const pathname = usePathname();
+  const hasSidebar = pathname === "/" || pathname.startsWith("/servicos");
+  const isTips = pathname.startsWith("/dicas");
 
   function choose(value: "accepted" | "declined") {
     setChosen(value);
@@ -56,35 +58,35 @@ export function CookieConsent() {
           role="dialog"
           aria-label="Aviso de cookies"
           className={cn(
-            "fixed inset-x-4 z-40 rounded-2xl border border-border bg-bg-secondary p-5 shadow-2xl lg:inset-x-auto lg:bottom-8 lg:flex lg:max-w-3xl lg:-translate-x-1/2 lg:items-center lg:gap-6",
-            // Home: sits above the mobile icon dock and, on desktop, is centered in the
+            // Mobile: a slim strip, so it never covers the hero buttons.
+            "fixed inset-x-4 z-40 flex items-center gap-3 rounded-2xl border border-border bg-bg-secondary p-3 shadow-2xl lg:inset-x-auto lg:bottom-8 lg:max-w-3xl lg:-translate-x-1/2 lg:gap-6 lg:p-5",
+            // Pages with the shell: sits above the mobile icon dock and, on desktop, is centered in the
             // content column between the 320px sidebar and the 96px dock (page shell is
-            // max 1440px wide). Other pages have no sidebar/dock: plain centering.
-            hasPageShell
+            // max 1440px wide). Pages without it: plain centering.
+            hasSidebar
               ? "bottom-24 lg:left-[calc(50%_+_112px)] lg:w-[calc(min(100vw,1440px)_-_416px_-_4rem)]"
-              : "bottom-4 lg:left-1/2 lg:w-[calc(100%_-_4rem)]"
+              : cn("lg:left-1/2 lg:w-[calc(100%_-_4rem)]", isTips ? "bottom-24 lg:bottom-24" : "bottom-4")
           )}
         >
-          <p className="text-sm leading-relaxed text-text-secondary lg:flex-1">
-            Este site usa cookies de análise para entender como os visitantes o utilizam. Você pode
-            aceitar ou recusar — a navegação funciona normalmente de qualquer forma. Saiba mais na{" "}
+          <p className="flex-1 text-xs leading-snug text-text-secondary lg:text-sm lg:leading-relaxed">
+            Usamos cookies de análise, se você aceitar.{" "}
+            <span className="hidden lg:inline">O site funciona normalmente se você recusar. </span>
             <Link href="/politica-de-privacidade" className="text-accent underline hover:no-underline">
-              Política de Privacidade
+              Saiba mais
             </Link>
-            .
           </p>
-          <div className="mt-4 flex shrink-0 items-center gap-3 lg:mt-0">
+          <div className="flex shrink-0 items-center gap-2 lg:gap-3">
             <button
               type="button"
               onClick={() => choose("accepted")}
-              className="rounded-full bg-accent px-4 py-2 font-heading text-sm font-medium text-bg transition-colors hover:bg-accent/90"
+              className="rounded-full bg-accent min-h-11 px-3 font-heading lg:px-4 text-sm font-medium text-bg transition-colors hover:bg-accent/90"
             >
               Aceitar
             </button>
             <button
               type="button"
               onClick={() => choose("declined")}
-              className="rounded-full border border-border px-4 py-2 font-heading text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+              className="rounded-full border border-border min-h-11 px-3 font-heading lg:px-4 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
             >
               Recusar
             </button>

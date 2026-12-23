@@ -44,7 +44,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen py-16 sm:py-24">
+    <main id="main-content" className="min-h-screen py-16 sm:py-24">
       <Container className="max-w-2xl">
         <Link
           href="/"
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="mt-8 font-heading text-3xl font-semibold text-text sm:text-4xl">
           Política de Privacidade
         </h1>
-        <p className="mt-3 text-sm text-text-muted">Última atualização: setembro de 2026</p>
+        <p className="mt-3 text-sm text-text-muted">Última atualização: dezembro de 2026</p>
 
         <p className="mt-6 text-sm leading-relaxed text-text-secondary">
           Esta política explica quais dados este site coleta, para que servem e como você pode
@@ -89,8 +89,8 @@ export default function PrivacyPolicyPage() {
             identificam você diretamente.
           </p>
           <p>
-            Se você clicar em “Vamos conversar” e enviar uma mensagem pelo WhatsApp, essa conversa
-            acontece diretamente no WhatsApp, sujeita à política de privacidade do próprio
+            Com os cookies aceitos, também registramos o clique nos botões do WhatsApp, para saber
+            quais páginas geram contato. Se você enviar uma mensagem, a conversa acontece diretamente no WhatsApp, sujeita à política de privacidade do próprio
             WhatsApp/Meta — este site não armazena o conteúdo dessa conversa.
           </p>
         </Section>

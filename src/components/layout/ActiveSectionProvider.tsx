@@ -4,10 +4,12 @@ import { createContext, useContext } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { navItems } from "@/data/nav";
 
-const ActiveSectionContext = createContext<string>(navItems[0]?.id ?? "");
+const sectionIds = navItems.filter((item) => !item.href).map((item) => item.id);
+
+const ActiveSectionContext = createContext<string>(sectionIds[0] ?? "");
 
 export function ActiveSectionProvider({ children }: { children: React.ReactNode }) {
-  const activeId = useActiveSection(navItems.map((item) => item.id));
+  const activeId = useActiveSection(sectionIds);
   return (
     <ActiveSectionContext.Provider value={activeId}>{children}</ActiveSectionContext.Provider>
   );

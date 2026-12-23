@@ -18,7 +18,7 @@ export function Experience() {
     <section
       id="experiencia"
       aria-labelledby="experiencia-heading"
-      className="scroll-mt-24 border-b border-border py-20 sm:py-28"
+      className="scroll-mt-24 border-b border-border py-14 sm:py-28"
     >
       <Reveal>
         <SectionTitle
@@ -48,7 +48,7 @@ export function Experience() {
             </p>
             <h3 className="mt-2 font-heading text-lg font-semibold text-text">{item.title}</h3>
             <p className="text-sm text-text-secondary">{item.org}</p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-text-secondary">
               {item.description}
             </p>
             {item.tech && (
