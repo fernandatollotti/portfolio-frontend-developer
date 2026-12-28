@@ -86,7 +86,7 @@ export function CookieConsent() {
               onClick={() => choose("accepted")}
               className="rounded-full bg-accent min-h-11 px-3 font-heading lg:px-4 text-sm font-medium text-bg transition-colors hover:bg-accent/90"
             >
-              Entendi
+              Aceitar
             </button>
             <button
               type="button"
