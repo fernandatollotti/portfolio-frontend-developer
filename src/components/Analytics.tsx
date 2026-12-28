@@ -1,13 +1,31 @@
 import Script from "next/script";
 import { gaId } from "@/lib/site";
 
+/** Turns analytics off for a page where it is already running, after an opt-out. */
+export function stopAnalytics() {
+  // Official GA switch: gtag.js checks it before sending anything,
+  // including when GTM loads GA4 with this same ID.
+  if (gaId) (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
+
+  // GA sets its cookies on the root domain, so try the host and each parent domain.
+  const labels = window.location.hostname.split(".");
+  const domains = labels.map((_, i) => `; domain=${labels.slice(i).join(".")}`);
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0];
+    if (!/^_(ga|gid|gat)/.test(name)) continue;
+    for (const domain of ["", ...domains]) {
+      document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    }
+  }
+}
+
 /**
  * GA4 (gtag.js) by default, or Google Tag Manager if NEXT_PUBLIC_GTM_ID is set
  * (GA4 is then skipped — configure it as a tag inside GTM to avoid double-counting).
  *
- * Rendered by src/components/CookieConsent.tsx only after the visitor accepts
- * the cookie banner — don't render this directly elsewhere, or tracking would
- * run without consent (LGPD requirement for Brazilian traffic).
+ * Rendered by src/components/CookieConsent.tsx on every visit unless the visitor has
+ * opted out in the cookie notice — don't render this directly elsewhere, or the opt-out
+ * would be ignored. The privacy policy describes this behaviour; keep both in sync.
  */
 export function Analytics() {
   // Keeps local development visits out of the real analytics property.

@@ -3,10 +3,12 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Analytics } from "@/components/Analytics";
+import { Analytics, stopAnalytics } from "@/components/Analytics";
 import { cn } from "@/lib/utils";
 
-type Consent = "accepted" | "declined" | null;
+// "pending" is the server/hydration value: the stored choice is not known yet, so
+// analytics must wait or it would load for someone who had already opted out.
+type Consent = "accepted" | "declined" | "pending" | null;
 
 const STORAGE_KEY = "cookie-consent";
 
@@ -25,7 +27,7 @@ function subscribe(callback: () => void) {
 }
 
 function getServerSnapshot(): Consent {
-  return null;
+  return "pending";
 }
 
 export function CookieConsent() {
@@ -42,6 +44,7 @@ export function CookieConsent() {
 
   function choose(value: "accepted" | "declined") {
     setChosen(value);
+    if (value === "declined") stopAnalytics();
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
     } catch {
@@ -51,9 +54,9 @@ export function CookieConsent() {
 
   return (
     <>
-      {consent === "accepted" && <Analytics />}
+      {(consent === null || consent === "accepted") && <Analytics />}
 
-      {consent === null && (
+      {(consent === null || consent === "pending") && (
         <div
           role="dialog"
           aria-label="Aviso de cookies"
@@ -69,8 +72,10 @@ export function CookieConsent() {
           )}
         >
           <p className="flex-1 text-xs leading-snug text-text-secondary lg:text-sm lg:leading-relaxed">
-            Usamos cookies de análise, se você aceitar.{" "}
-            <span className="hidden lg:inline">O site funciona normalmente se você recusar. </span>
+            Usamos cookies para contar as visitas.{" "}
+            <span className="hidden lg:inline">
+              Você pode recusar, e o site funciona normalmente.{" "}
+            </span>
             <Link href="/politica-de-privacidade" className="text-accent underline hover:no-underline">
               Saiba mais
             </Link>
@@ -81,7 +86,7 @@ export function CookieConsent() {
               onClick={() => choose("accepted")}
               className="rounded-full bg-accent min-h-11 px-3 font-heading lg:px-4 text-sm font-medium text-bg transition-colors hover:bg-accent/90"
             >
-              Aceitar
+              Entendi
             </button>
             <button
               type="button"

@@ -42,7 +42,7 @@ depoimentos ou clientes como reais sem que sejam.
 
 Não há mais uma seção/formulário de contato dedicado — o convite "Vamos conversar" (no hero e no
 card do perfil) leva direto para o WhatsApp. Todos os links usam `WhatsAppLink`, que registra o
-evento `whatsapp_click` no GA4 (só depois do aceite de cookies), com a página e a posição do botão. O botão de chat flutuante (`ChatButton`) está oculto em `src/app/page.tsx`.
+evento `whatsapp_click` no GA4 (exceto para quem recusou os cookies), com a página e a posição do botão. O botão de chat flutuante (`ChatButton`) está oculto em `src/app/page.tsx`.
 Todos os contatos ficam em `src/data/profile.ts`.
 
 ## SEO
@@ -79,7 +79,7 @@ Depois de publicar, valide com:
 
 - **Google Analytics 4**: a propriedade `G-HME1HCRWZX` (a mesma do site anterior, para manter o
   histórico) está definida em `src/lib/site.ts`. Pode ser trocada pela variável
-  `NEXT_PUBLIC_GA_ID`. Só carrega em build de produção e depois do aceite no aviso de cookies —
+  `NEXT_PUBLIC_GA_ID`. Só carrega em build de produção, exceto para quem recusou no aviso de cookies —
   visitas em `npm run dev` não são contadas.
 - `NEXT_PUBLIC_GTM_ID` (opcional): se definido, carrega o Google Tag Manager no lugar do GA4.
 - `GOOGLE_SITE_VERIFICATION`: código de verificação do
@@ -90,8 +90,8 @@ Depois de configurar o Search Console, envie o sitemap (`/sitemap.xml`) para aco
 e as palavras-chave que realmente trazem tráfego orgânico — é esse relatório que valida (ou não)
 as palavras-chave escolhidas aqui, então revise periodicamente e ajuste o conteúdo.
 
-**LGPD**: o Analytics só é carregado depois que o visitante clica em **Aceitar** no aviso de
-cookies (`src/components/CookieConsent.tsx`). A política fica em `/politica-de-privacidade`.
+**LGPD**: o Analytics carrega na entrada (legítimo interesse) e é desligado para quem clica em
+**Recusar** no aviso de cookies (`src/components/CookieConsent.tsx`). A política fica em `/politica-de-privacidade`.
 
 ## Build
 

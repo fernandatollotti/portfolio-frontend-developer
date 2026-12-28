@@ -9,8 +9,8 @@ type AnalyticsWindow = Window & {
 
 /**
  * Every WhatsApp link goes through here so clicks are counted. gtag/dataLayer only
- * exist after the visitor accepts cookies (see Analytics.tsx), so nothing is sent
- * without consent.
+ * exist while analytics is on, so nothing is sent for visitors who opted out
+ * (see Analytics.tsx).
  */
 export function WhatsAppLink({
   message,

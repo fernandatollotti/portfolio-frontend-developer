@@ -82,14 +82,14 @@ export default function PrivacyPolicyPage() {
             coletado diretamente por meio de formulários.
           </p>
           <p>
-            Se você aceitar os cookies de análise no aviso exibido na primeira visita, ferramentas
-            como Google Analytics e/ou Google Tag Manager podem coletar dados de navegação, como:
+            Ao acessar o site, ferramentas como Google Analytics e/ou Google Tag Manager coletam
+            dados de navegação, a menos que você recuse no aviso de cookies. São eles:
             endereço IP (de forma aproximada/anonimizada), tipo de dispositivo e navegador, páginas
             visitadas, tempo de permanência e origem do acesso. Esses dados são estatísticos e não
             identificam você diretamente.
           </p>
           <p>
-            Com os cookies aceitos, também registramos o clique nos botões do WhatsApp, para saber
+            Se você não tiver recusado, também registramos o clique nos botões do WhatsApp, para saber
             quais páginas geram contato. Se você enviar uma mensagem, a conversa acontece diretamente no WhatsApp, sujeita à política de privacidade do próprio
             WhatsApp/Meta — este site não armazena o conteúdo dessa conversa.
           </p>
@@ -97,18 +97,24 @@ export default function PrivacyPolicyPage() {
 
         <Section title="Cookies">
           <p>
-            Usamos apenas cookies/armazenamento local não essenciais para análise de uso do site,
-            carregados somente após seu consentimento no aviso de cookies. Você pode recusar sem
-            qualquer prejuízo à navegação, e pode limpar os dados do site a qualquer momento nas
-            configurações do seu navegador para revogar o consentimento.
+            Usamos cookies não essenciais para análise de uso do site. Eles são ativados quando você
+            acessa a página. No aviso de cookies, você pode clicar em “Recusar” sem qualquer
+            prejuízo à navegação: a análise é desligada, os cookies de análise são apagados e a sua
+            escolha fica salva no navegador.
+          </p>
+          <p>
+            Se você já fechou o aviso e mudou de ideia, limpe os dados deste site nas configurações
+            do navegador. O aviso volta a aparecer, e você pode recusar.
           </p>
         </Section>
 
         <Section title="Finalidade do tratamento">
           <p>
-            Os dados de navegação (quando o uso de cookies é aceito) servem exclusivamente para
+            Os dados de navegação servem exclusivamente para
             entender como o site é utilizado e melhorar seu conteúdo e experiência — não são usados
-            para decisões automatizadas, perfis de publicidade ou venda a terceiros.
+            para decisões automatizadas, perfis de publicidade ou venda a terceiros. O tratamento
+            se baseia no legítimo interesse de medir e melhorar o site (LGPD, art. 7º, IX), e você
+            pode se opor a ele recusando os cookies.
           </p>
         </Section>
 
@@ -137,7 +143,7 @@ export default function PrivacyPolicyPage() {
             <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
             <li>Portabilidade dos dados a outro fornecedor;</li>
             <li>Informação sobre com quem os dados são compartilhados;</li>
-            <li>Revogação do consentimento e eliminação dos dados tratados com base nele.</li>
+            <li>Oposição à análise de navegação e eliminação dos dados coletados.</li>
           </ul>
           <p>
             Para exercer qualquer um desses direitos, envie um e-mail para{" "}

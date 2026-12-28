@@ -10,7 +10,7 @@ export const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "G-HME1HCRWZX";
  * Update it whenever page text changes — a build-time date would tell Google every
  * page changed on every deploy, which makes lastmod meaningless.
  */
-export const contentUpdatedAt = new Date("2026-12-22");
+export const contentUpdatedAt = new Date("2026-12-28");
 
 export const ogImage = {
   url: "/og-image.png",
