@@ -10,7 +10,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="home-heading"
-      className="relative isolate flex scroll-mt-24 flex-col justify-center border-b border-border pt-6 pb-14 sm:py-20 lg:min-h-[92vh]"
+      className="relative isolate flex scroll-mt-24 flex-col justify-center pt-6 pb-14 sm:py-20 lg:min-h-[92vh]"
     >
       {/* Bleeds through the Container padding to the column edges; `isolate` on the
           section keeps the negative z-index behind the content only. */}
