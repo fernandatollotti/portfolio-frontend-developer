@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 type CommonProps = {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost";
   className?: string;
 };
 
@@ -29,6 +29,9 @@ const base =
 const variants = {
   primary: "bg-accent text-bg hover:bg-accent/90",
   secondary: "border border-border text-text hover:border-accent hover:text-accent",
+  // For tinted backgrounds, where the grey border of `secondary` disappears.
+  // `!` because the unlayered `* { border-color }` in globals.css beats utilities.
+  outline: "border border-accent/60! bg-bg text-text hover:border-accent! hover:text-accent",
   ghost: "text-text-secondary hover:text-accent",
 };
 

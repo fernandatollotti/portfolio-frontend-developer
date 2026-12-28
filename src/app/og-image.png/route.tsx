@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
+import { BrandWaves, CodeSymbol } from "@/components/ui/BrandWaves";
 import { monogramPath } from "@/lib/logo";
 
 // A route named *.png (instead of the opengraph-image convention) so the static
@@ -24,17 +25,18 @@ export function GET() {
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -140,
-            right: -100,
-            width: 480,
-            height: 480,
-            borderRadius: "50%",
-            background: "rgba(218,176,97,0.12)",
-            display: "flex",
-          }}
+        <BrandWaves
+          variant="og"
+          color="#dab061"
+          width={1200}
+          height={467}
+          style={{ position: "absolute", right: 0, bottom: 0 }}
+        />
+        <CodeSymbol
+          color="#dab061"
+          width={190}
+          height={130}
+          style={{ position: "absolute", top: 90, right: 290, opacity: 0.25 }}
         />
         <svg
           width="150"

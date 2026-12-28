@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
+import { BrandWaves, CodeSymbol } from "@/components/ui/BrandWaves";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,8 +10,21 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="home-heading"
-      className="relative flex scroll-mt-24 flex-col justify-center overflow-hidden border-b border-border pt-6 pb-14 sm:py-20 lg:min-h-[92vh]"
+      className="relative isolate flex scroll-mt-24 flex-col justify-center border-b border-border pt-6 pb-14 sm:py-20 lg:min-h-[92vh]"
     >
+      {/* Bleeds through the Container padding to the column edges; `isolate` on the
+          section keeps the negative z-index behind the content only. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-6 inset-y-0 -z-10 overflow-hidden sm:-inset-x-10"
+      >
+        <BrandWaves
+          variant="hero"
+          className="absolute inset-x-0 bottom-0 h-auto w-full mask-b-from-70% opacity-60 sm:opacity-100"
+        />
+        <CodeSymbol className="absolute top-16 right-16 hidden w-44 opacity-25 xl:block" />
+      </div>
+
       {/* Mobile only — on desktop the photo lives in the sidebar card. The <source>
           keeps desktop from downloading it. */}
       <div className="mb-5 flex items-center gap-4 sm:mb-8 lg:hidden">
