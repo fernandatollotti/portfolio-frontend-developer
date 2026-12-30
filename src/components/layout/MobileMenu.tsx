@@ -1,17 +1,22 @@
 import { MessageCircle } from "lucide-react";
+import { profile } from "@/data/profile";
 import { Signature } from "@/components/ui/Signature";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { monogramPath } from "@/lib/logo";
 import { cn } from "@/lib/utils";
 
 export function MobileMenu({
   homeHref = "#home",
   message,
   onDesktop = false,
+  monogram = false,
 }: {
   homeHref?: string;
   message?: string;
   /** Keeps the bar on large screens too, for pages without the sidebar. */
   onDesktop?: boolean;
+  /** Shows the FT mark, as in the home watermark, instead of the full signature. */
+  monogram?: boolean;
 } = {}) {
   return (
     <header
@@ -21,7 +26,13 @@ export function MobileMenu({
       )}
     >
       <a href={homeHref} className="flex min-h-11 min-w-0 items-center">
-        <Signature className="h-7 w-auto max-w-full object-contain object-left sm:h-9" />
+        {monogram ? (
+          <svg viewBox="0 0 64 64" role="img" aria-label={profile.name} className="h-11 w-11 fill-accent">
+            <path d={monogramPath} />
+          </svg>
+        ) : (
+          <Signature className="h-7 w-auto max-w-full object-contain object-left sm:h-9" />
+        )}
       </a>
 
       <WhatsAppLink

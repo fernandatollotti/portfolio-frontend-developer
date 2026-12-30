@@ -166,3 +166,35 @@ body {
     transform: scaleX(0);
   }
 }
+
+/* Diário Dev photos: greyscale photo multiplied by the brand gold. */
+.diary-photo {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-bg-tertiary);
+}
+
+.diary-photo img {
+  filter: grayscale(1) contrast(1.1);
+  transition:
+    filter 0.5s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diary-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  mix-blend-mode: multiply;
+  transition: opacity 0.5s ease;
+}
+
+.group:is(:hover, :focus-within) .diary-photo-reveal img {
+  filter: none;
+  transform: scale(1.03);
+}
+
+.group:is(:hover, :focus-within) .diary-photo-reveal::after {
+  opacity: 0;
+}

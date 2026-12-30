@@ -31,6 +31,7 @@ separado dos componentes — edite esses arquivos para colocar suas informaçõe
 | `src/data/nav.ts` | Itens do menu de navegação |
 | `src/data/servicePages.ts` | Conteúdo das páginas de serviço (`/servicos/...`) |
 | `src/data/articles.ts` | Artigos da área Dicas (rascunho, fora do ar) |
+| `src/data/diary/` | Entradas, termos, profissões e fotos do Diário Dev (`/diario-dev`) |
 | `src/lib/whatsapp.ts` | Número e mensagens do WhatsApp, uma por origem |
 
 Nome, foto (`public/images/avatar.webp`) e projetos (`public/images/projects/*.jpg`) já estão com
@@ -125,6 +126,36 @@ de ambiente obrigatórias.
 - **www → domínio principal**: **Rules → Redirect Rules** (modelo "Redirect from WWW to root").
 - **Rocket Loader** (Speed → Optimization) deve ficar **desligado** — ele reescreve os scripts da
   página e quebra a hidratação do React/Next.js.
+
+## Diário Dev
+
+Blog em `/diario-dev`, em três partes: problemas comuns em sites (`section: "problemas"`, o mais novo
+em destaque), termos explicados (`section: "termos"` ou `"ia"`, com a frase do cartão em `phrase`) e profissões
+(`section: "profissoes"`, que precisa de um item em `careers.ts` para aparecer). Explique de forma
+geral, com exemplos fictícios: não use este site nem clientes como caso. Números só com fonte. A IA aparece só como estudo, nunca como parte de projetos de clientes.
+
+Os termos, o post de IA e as profissões estão ocultos: para mostrar de novo, tire a seção de `hiddenSections`, em `sections.ts`.
+
+**Completar um rascunho**
+
+1. Rode `npm run dev` e abra `/diario-dev`. As caixas "Falta a sua parte" mostram o que escrever.
+2. Em `src/data/diary/<slug>.ts`, troque cada `{ type: "gap", gap: "..." }` por
+   `{ type: "paragraph", text: "..." }`. Em `before` e `now`, troque `{ gap: "..." }` por
+   `{ figure: "117 KB", text: "..." }` (`figure` é opcional).
+   Nos textos e listas, `[texto](link)` vira link e `**texto**` fica em dourado.
+3. Ajuste `publishedAt` para o dia da publicação e mude para `draft: false`.
+
+**Criar uma entrada:** copie um arquivo de `src/data/diary/`, use o próximo `number` e inclua a
+entrada em `allEntries`, no `index.ts`. As fotos ficam em `public/images/diario` (`-800.webp` e
+`-1600.webp`) e são registradas com autor e link em `photos.ts`. Ao mudar um texto já publicado,
+preencha `updatedAt`.
+
+Rascunhos não entram na build. Ela para com um aviso se uma entrada publicada ainda tiver lacunas, apontar para um rascunho
+ou se nenhuma estiver publicada. Para testar a build com rascunhos: `INCLUDE_DRAFTS=1 npm run build`
+(no PowerShell: `$env:INCLUDE_DRAFTS=1; npm run build`). Não publique o resultado desse teste.
+
+Sitemap, RSS (`/diario-dev/feed.xml`), dados estruturados e imagem de compartilhamento são gerados
+sozinhos.
 
 ## Área Dicas (rascunho, fora do ar)
 

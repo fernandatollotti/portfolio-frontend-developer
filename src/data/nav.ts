@@ -7,4 +7,5 @@ export const navItems: NavItem[] = [
   { id: "servicos", label: "Serviços", icon: "services" },
   { id: "sobre", label: "Sobre mim", icon: "about" },
   { id: "experiencia", label: "Formação & Experiência", icon: "experience" },
+  { id: "diario-dev", label: "Diário Dev", icon: "diary", href: "/diario-dev" },
 ];

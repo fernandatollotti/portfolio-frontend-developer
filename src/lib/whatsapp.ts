@@ -8,6 +8,10 @@ export const whatsappMessages = {
   tips: "Olá, Fernanda! Estava lendo as Dicas do seu site e gostaria de conversar.",
   article: (title: string) =>
     `Olá, Fernanda! Li a dica "${title}" no seu site e gostaria de conversar.`,
+  diary: "Olá, Fernanda! Estava lendo o Diário Dev e gostaria de conversar.",
+  diaryTerm: "Olá, Fernanda! Vi o Diário Dev e queria entender um termo: ",
+  diaryEntry: (title: string) =>
+    `Olá, Fernanda! Li "${title}" no Diário Dev e gostaria de conversar.`,
 };
 
 export function whatsappUrl(message: string = whatsappMessages.home): string {

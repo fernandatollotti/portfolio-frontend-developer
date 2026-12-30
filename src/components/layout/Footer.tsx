@@ -10,26 +10,9 @@ const linkClasses = "inline-block py-1 transition-colors hover:text-accent";
 export function Footer() {
   return (
     <footer className="border-t border-border py-10 pb-32 text-sm text-text-muted lg:pb-10">
-      <Signature className="mb-8 h-10 w-auto" />
-      <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
-        <nav aria-label="Rodapé">
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-1 sm:grid-cols-2">
-            {servicePages.map((page) => (
-              <li key={page.slug}>
-                <Link href={`/servicos/${page.slug}`} className={linkClasses}>
-                  {services.find((service) => service.id === page.serviceId)?.title}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/politica-de-privacidade" className={linkClasses}>
-                Política de Privacidade
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <ul className="flex items-center gap-2 self-start">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
+        <Signature className="h-10 w-auto" />
+        <ul className="flex items-center gap-2">
           {profile.socials.map((social) => (
             <li key={social.label}>
               <a
@@ -46,9 +29,31 @@ export function Footer() {
         </ul>
       </div>
 
-      <p className="mt-8">
-        © {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.
-      </p>
+      <nav aria-label="Rodapé" className="mt-8">
+        <ul className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap">
+          {servicePages.map((page) => (
+            <li key={page.slug}>
+              <Link href={`/servicos/${page.slug}`} className={linkClasses}>
+                {services.find((service) => service.id === page.serviceId)?.title}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/diario-dev" className={linkClasses}>
+              Diário Dev
+            </Link>
+          </li>
+        </ul>
+      </nav>
+
+      <div className="mt-8 flex flex-col gap-x-8 gap-y-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.
+        </p>
+        <Link href="/politica-de-privacidade" className={linkClasses}>
+          Política de Privacidade
+        </Link>
+      </div>
     </footer>
   );
 }

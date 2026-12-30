@@ -36,7 +36,8 @@ export type NavIcon =
   | "technologies"
   | "testimonials"
   | "contact"
-  | "tips";
+  | "tips"
+  | "diary";
 
 export interface NavItem {
   id: string;
@@ -161,4 +162,61 @@ export interface Problem {
   description: string;
   /** Page that goes deeper into the answer. */
   link?: { href: string; label: string };
+}
+
+/** Text still to be written: shown only in draft previews, and it blocks publishing. */
+export interface DiaryGap {
+  gap: string;
+}
+
+export interface DiaryPhoto {
+  /** public/images/diario/<file>-1600.webp and <file>-800.webp */
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  credit: { name: string; href: string };
+}
+
+/** `text` and `items` accept links, [text](https://...) or [text](/path), and gold highlights, **text**. */
+export type DiaryBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string }
+  | { type: "code"; label: string; code: string }
+  | { type: "image"; photo: DiaryPhoto; caption?: string }
+  | ({ type: "gap" } & DiaryGap);
+
+export type DiarySectionId = "problemas" | "termos" | "ia" | "profissoes";
+
+/** One side of the "Antes / Agora" box: an optional short number, shown large, and what it means. */
+export interface DiaryResult {
+  figure?: string;
+  text: string;
+}
+
+export interface DiaryEntry {
+  /** Order written, used to sort the entries. Not shown on the site. */
+  number: number;
+  slug: string;
+  section: DiarySectionId;
+  /** Drafts show in `npm run dev` only. See README, "Diário Dev". */
+  draft: boolean;
+  title: string;
+  /** Up to 40 characters: " | Fernanda Tollotti" is appended. */
+  seoTitle: string;
+  /** Meta description and card summary, up to 155 characters. */
+  description: string;
+  /** ISO dates (YYYY-MM-DD). */
+  publishedAt: string;
+  updatedAt?: string;
+  cover: DiaryPhoto;
+  /** Sentence shown on the card in place of the photo. */
+  phrase?: string;
+  /** Direct answer to the title, shown first. */
+  summary: string;
+  before: DiaryResult | DiaryGap;
+  now: DiaryResult | DiaryGap;
+  sections: { heading: string; blocks: DiaryBlock[] }[];
+  sources?: { label: string; href: string }[];
 }
