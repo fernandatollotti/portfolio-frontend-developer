@@ -27,7 +27,7 @@ export function DiaryPicture({
       {/* eslint-disable-next-line @next/next/no-img-element -- static export: next/image can't generate the srcset */}
       <img
         src={`${src}-1600.webp`}
-        srcSet={`${src}-800.webp 800w, ${src}-1600.webp 1600w`}
+        srcSet={[800, 1200, 1600].map((width) => `${src}-${width}.webp ${width}w`).join(", ")}
         sizes={sizes}
         width={photo.width}
         height={photo.height}

@@ -170,7 +170,7 @@ export interface DiaryGap {
 }
 
 export interface DiaryPhoto {
-  /** public/images/diario/<file>-1600.webp and <file>-800.webp */
+  /** public/images/diario/<file>-800.webp, <file>-1200.webp and <file>-1600.webp */
   file: string;
   width: number;
   height: number;

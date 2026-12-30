@@ -146,8 +146,8 @@ Os termos, o post de IA e as profissões estão ocultos: para mostrar de novo, t
 3. Ajuste `publishedAt` para o dia da publicação e mude para `draft: false`.
 
 **Criar uma entrada:** copie um arquivo de `src/data/diary/`, use o próximo `number` e inclua a
-entrada em `allEntries`, no `index.ts`. As fotos ficam em `public/images/diario` (`-800.webp` e
-`-1600.webp`) e são registradas com autor e link em `photos.ts`. Ao mudar um texto já publicado,
+entrada em `allEntries`, no `index.ts`. As fotos ficam em `public/images/diario` (`-800.webp`,
+`-1200.webp` e `-1600.webp`, em qualidade 62) e são registradas com autor e link em `photos.ts`. Ao mudar um texto já publicado,
 preencha `updatedAt`.
 
 Rascunhos não entram na build. Ela para com um aviso se uma entrada publicada ainda tiver lacunas, apontar para um rascunho
